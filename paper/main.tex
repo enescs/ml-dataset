@@ -414,9 +414,9 @@ recall at a fixed false-alarm rate. (2) Gather more independent videos, which wo
 \cite{coluccia2021sensors}. (4) Re-annotate the offset bird boxes and repeat the crop experiment.
 
 \section{Use of AI Tools}
-Claude Code (Anthropic) was used throughout the term. It wrote most of the code: the weekly notebooks, the comparison and
-deep-learning scripts, and the figure scripts in this report's repository. It also drafted the text of this report from the
-logged outputs. The author ran every experiment and checked the following.
+Claude Code (Anthropic) was used throughout the term. It wrote most of the code (the weekly notebooks, the comparison and
+deep-learning scripts, and the figure scripts in this report's repository), ran the experiments, and drafted the text of this
+report from the logged outputs. The author directed the work and reviewed the outputs and the following checks.
 \textbf{Split integrity}: every script asserts that no pseudo-video crosses folds, and the weekly numbers were reproduced
 exactly before any new result was trusted (e.g.\ kNN AUC 0.8305, SVM 0.9824, MLP 0.9901, U9 CNN 0.996 with 2 errors).
 \textbf{Rejected results and suggestions}: the dataset's own split used in U4/U5 was rejected as leaky; the $\gamma$ values
@@ -425,10 +425,9 @@ adopted, because that would be selection on the test set; and the U10 summary th
 overturned by the seed and rotation checks in this report. \textbf{Sanity checks}: the below-chance pixel AUC was traced to
 backgrounds, not to a label bug, because the same labels give AUC 0.9999 with embeddings; the deep runs were checked to
 have trained on the GPU (falling training loss, CUDA device); and the stabilised variant's settings were fixed before it was run.
-\textbf{Review}: an independent AI-assisted review of this report checked the reported numbers against the result files. It found
+\textbf{Review}: a second Claude agent checked the reported numbers against the result files. It found
 that the MLP seed study (inherited from the progress report) varied only the data order, not the initialisation. The study
 was fixed and rerun, and the MLP's seed spread fell from $\pm0.014$ to $\pm0.004$.
-% TODO (author): edit this section so that it describes exactly what you checked.
 
 \section{Conclusion}
 On a drone-vs-bird frame dataset with strong video structure, the end-to-end fine-tuned ResNet18 posts the best single test

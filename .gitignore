@@ -1,0 +1,13 @@
+# raw images (download them, see README)
+data/
+# local LaTeX compiler binary
+tools/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# LaTeX build by-products
+paper/*.aux
+paper/*.log
+paper/*.bbl
+paper/*.blg
+paper/*.out

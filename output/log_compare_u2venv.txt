@@ -1,0 +1,18 @@
+{'frames': 2629, 'bird': 1062, 'drone': 1567, 'pseudo_videos': 89, 'dev': 2103, 'test': 526, 'test_videos': 19, 'fold_sizes': [526, 526, 526, 526, 525]}
+LR grid best: {'C': 0.01, 'class_weight': 'None', 'cv_macro_f1': 0.9935855605379611, 'cv_std': 0.0037881027300852763}
+kNN (U2)                           F1 0.7538 acc 0.7586 AUC 0.8305 err 127 (missed drones 77, false alarms 50) CV 0.9622±0.0447
+kNN (U2), OOF threshold 0.56       F1 0.7274 acc 0.7300 AUC 0.8305 err 142 (missed drones 95, false alarms 47) CV 0.9622±0.0447
+Logistic regression (U3)           F1 0.9661 acc 0.9677 AUC 0.9981 err  17 (missed drones 1, false alarms 16) CV 0.9936±0.0038
+Decision tree (U4)                 F1 0.8476 acc 0.8555 AUC 0.8426 err  76 (missed drones 28, false alarms 48) CV 0.8603±0.0874
+Random forest (U5)                 F1 0.9882 acc 0.9886 AUC 0.9982 err   6 (missed drones 5, false alarms 1) CV 0.9837±0.0116
+Gradient boosting (U5)             F1 0.7771 acc 0.7814 AUC 0.9121 err 115 (missed drones 71, false alarms 44) CV 0.9703±0.0262
+SVM, RBF (U6)                      F1 0.9824 acc 0.9829 AUC 0.9994 err   9 (missed drones 9, false alarms 0) CV 0.9970±0.0033
+MLP 512-128-64 (U7)                F1 0.9941 acc 0.9943 AUC 0.9999 err   3 (missed drones 2, false alarms 1) CV 0.9946±0.0064
+kNN (U2)                           rotated folds [0.754 1.    0.938 0.95  0.973] mean 0.923 ± 0.087
+Logistic regression (U3)           rotated folds [0.966 0.986 0.994 1.    0.994] mean 0.988 ± 0.012
+Decision tree (U4)                 rotated folds [0.848 0.859 0.617 0.926 0.785] mean 0.807 ± 0.105
+Random forest (U5)                 rotated folds [0.988 0.992 0.969 1.    0.961] mean 0.982 ± 0.015
+Gradient boosting (U5)             rotated folds [0.777 0.873 0.895 0.978 0.819] mean 0.869 ± 0.069
+SVM, RBF (U6)                      rotated folds [0.982 1.    1.    1.    0.946] mean 0.986 ± 0.021
+MLP 512-128-64 (U7)                rotated folds [0.994 0.978 0.967 0.846 1.   ] mean 0.957 ± 0.057
+written results_u2venv_sklearn18.json

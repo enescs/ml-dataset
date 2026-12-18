@@ -1,0 +1,20 @@
+kNN                                F1 0.7538 CI [0.472, 0.978] FT-this [+0.000, +0.519] TPR@1% 0.000 @5% 0.000 | videos w/ err 4 | err by size [0.194 0.328 0.193]
+Logistic regression                F1 0.9661 CI [0.749, 1.000] FT-this [-0.009, +0.220] TPR@1% 0.958 @5% 0.981 | videos w/ err 3 | err by size [0.024 0.051 0.017]
+Decision tree                      F1 0.8476 CI [0.560, 0.963] FT-this [+0.031, +0.403] TPR@1% 0.000 @5% 0.000 | videos w/ err 6 | err by size [0.182 0.119 0.136]
+Random forest                      F1 0.9882 CI [0.955, 1.000] FT-this [-0.025, +0.037] TPR@1% 0.987 @5% 0.997 | videos w/ err 3 | err by size [0.006 0.006 0.011]
+Gradient boosting                  F1 0.7771 CI [0.541, 1.000] FT-this [-0.009, +0.440] TPR@1% 0.585 @5% 0.620 | videos w/ err 3 | err by size [0.276 0.232 0.148]
+SVM, RBF                           F1 0.9824 CI [0.934, 1.000] FT-this [-0.045, +0.063] TPR@1% 0.981 @5% 0.997 | videos w/ err 2 | err by size [0.012 0.017 0.017]
+MLP                                F1 0.9901 CI [0.932, 1.000] FT-this [-0.009, +0.035] TPR@1% 0.994 @5% 1.000 | videos w/ err 3 | err by size [0.012 0.011 0.   ]
+Fine-tuned ResNet18                F1 0.9960 CI [0.955, 1.000] FT-this [+0.000, +0.000] TPR@1% 1.000 @5% 1.000 | videos w/ err 2 | err by size [0.    0.    0.006]
+Frozen ResNet18 + LR (U9)          F1 0.9476 CI [0.670, 1.000] FT-this [-0.006, +0.300] TPR@1% 0.997 @5% 1.000 | videos w/ err 2 | err by size [0.029 0.068 0.045]
+Raw 32x32 pixels + LR (U9)         F1 0.2405 CI [0.146, 0.482] FT-this [+0.498, +0.852] TPR@1% 0.010 @5% 0.010 | videos w/ err 9 | err by size [0.818 0.864 0.597]
+Oracle crop + fine-tuned ResNet18  F1 0.9882 CI [0.856, 1.000] FT-this [-0.033, +0.123] TPR@1% 1.000 @5% 1.000 | videos w/ err 1 | err by size [0.    0.    0.034]
+rotation FT [0.9468 0.9148 0.9004 0.7447 0.6702] 0.8353687689627503 crop [0.9954 0.9993 0.9715 0.9895 0.8335] 0.9578431521295669
+rotation full                       F1 0.8354 ± 0.1311 | AUC mean 0.9880 | AUC>=0.99 in 11/15 | worst-video share 0.92
+rotation partial                    F1 0.9782 ± 0.0395 | AUC mean 0.9978 | AUC>=0.99 in 14/15 | worst-video share 0.75
+rotation ens3                       F1 0.9175 ± 0.0992 | AUC mean 0.9937 | AUC>=0.99 in 4/5 | worst-video share 0.75
+rotation crop                       F1 0.9578 ± 0.0769 | AUC mean 0.9911
+rotation frozen SVM, RBF            F1 0.9856 ± 0.0211 | AUC mean 0.9999
+rotation frozen Logistic regression F1 0.9881 ± 0.0119 | AUC mean 0.9994
+rotation frozen Random forest       F1 0.9820 ± 0.0147 | AUC mean 0.9995
+figures written to F:\archive\FinalReport\paper

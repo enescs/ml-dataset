@@ -1,0 +1,805 @@
+{
+  "env": {
+    "torch": "2.6.0+cu124",
+    "torchvision": "0.21.0+cu124",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "load_s": 29.688698530197144
+  },
+  "boxes": {
+    "frames_with_box": 2623,
+    "median_area": 0.11839723167311679
+  },
+  "u9_rows": {
+    "Raw pixels 32x32 + LR": {
+      "val_macro_f1": 0.39407146525790593,
+      "macro_f1": 0.24053516753007415,
+      "accuracy": 0.24334600760456274,
+      "auc": 0.21377251796187133,
+      "errors": 398,
+      "missed_drones": 265,
+      "false_alarms": 133,
+      "time_s": 0.2
+    },
+    "Frozen ResNet18 embedding + LR": {
+      "val_macro_f1": 0.9940598755510048,
+      "macro_f1": 0.9475613496932516,
+      "accuracy": 0.9505703422053232,
+      "auc": 0.9998950036748714,
+      "errors": 26,
+      "missed_drones": 0,
+      "false_alarms": 26,
+      "time_s": 4.3
+    },
+    "Fine-tuned ResNet18 (lr 1e-4, 2 epochs)": {
+      "test_fold": 0,
+      "seed": 470,
+      "val_macro_f1": 1.0,
+      "macro_f1": 0.9960491527460642,
+      "accuracy": 0.9961977186311787,
+      "auc": 0.9996550120745774,
+      "errors": 2,
+      "missed_drones": 0,
+      "false_alarms": 2,
+      "time_s": 11.3,
+      "train_loss": [
+        0.0459,
+        0.0017
+      ],
+      "n_parameters": 11177538
+    },
+    "Fine-tuned ResNet18 (lr 1e-3, 2 epochs)": {
+      "test_fold": 0,
+      "seed": 470,
+      "val_macro_f1": 0.6545860775970935,
+      "macro_f1": 0.8111100827425355,
+      "accuracy": 0.8155893536121673,
+      "auc": 0.955646552370667,
+      "errors": 97,
+      "missed_drones": 58,
+      "false_alarms": 39,
+      "time_s": 10.6,
+      "train_loss": [
+        0.1025,
+        0.0844
+      ],
+      "n_parameters": 11177538
+    },
+    "Fine-tuned ResNet18 (lr 1e-4, 5 epochs)": {
+      "test_fold": 0,
+      "seed": 470,
+      "val_macro_f1": 1.0,
+      "macro_f1": 0.9960491527460642,
+      "accuracy": 0.9961977186311787,
+      "auc": 0.9998200062997795,
+      "errors": 2,
+      "missed_drones": 0,
+      "false_alarms": 2,
+      "time_s": 23.1,
+      "train_loss": [
+        0.0459,
+        0.0017,
+        0.0004,
+        0.0004,
+        0.0003
+      ],
+      "n_parameters": 11177538
+    },
+    "Fine-tuned ResNet18 (lr 1e-4, 2 epochs, 300 frames)": {
+      "test_fold": 0,
+      "seed": 470,
+      "val_macro_f1": 0.9222486735440103,
+      "macro_f1": 0.6823900504686373,
+      "accuracy": 0.7452471482889734,
+      "auc": 1.0,
+      "errors": 134,
+      "missed_drones": 0,
+      "false_alarms": 134,
+      "time_s": 3.1,
+      "train_loss": [
+        0.1888,
+        0.0131
+      ],
+      "n_parameters": 11177538
+    }
+  },
+  "u9_reproduced": true,
+  "seeds_fold0": [
+    {
+      "test_fold": 0,
+      "seed": 0,
+      "val_macro_f1": 1.0,
+      "macro_f1": 0.8677118680136661,
+      "accuracy": 0.876425855513308,
+      "auc": 0.9770958016469424,
+      "errors": 65,
+      "missed_drones": 15,
+      "false_alarms": 50,
+      "time_s": 10.2,
+      "train_loss": [
+        0.0504,
+        0.0012
+      ],
+      "n_parameters": 11177538
+    },
+    {
+      "test_fold": 0,
+      "seed": 1,
+      "val_macro_f1": 1.0,
+      "macro_f1": 0.9764982723698321,
+      "accuracy": 0.9771863117870723,
+      "auc": 0.9982300619478318,
+      "errors": 12,
+      "missed_drones": 11,
+      "false_alarms": 1,
+      "time_s": 10.2,
+      "train_loss": [
+        0.0368,
+        0.0051
+      ],
+      "n_parameters": 11177538
+    },
+    {
+      "test_fold": 0,
+      "seed": 2,
+      "val_macro_f1": 1.0,
+      "macro_f1": 0.8449749484232243,
+      "accuracy": 0.8574144486692015,
+      "auc": 0.9647512337068203,
+      "errors": 75,
+      "missed_drones": 13,
+      "false_alarms": 62,
+      "time_s": 9.9,
+      "train_loss": [
+        0.043,
+        0.002
+      ],
+      "n_parameters": 11177538
+    },
+    {
+      "test_fold": 0,
+      "seed": 3,
+      "val_macro_f1": 1.0,
+      "macro_f1": 1.0,
+      "accuracy": 1.0,
+      "auc": 1.0,
+      "errors": 0,
+      "missed_drones": 0,
+      "false_alarms": 0,
+      "time_s": 9.8,
+      "train_loss": [
+        0.0361,
+        0.0016
+      ],
+      "n_parameters": 11177538
+    },
+    {
+      "test_fold": 0,
+      "seed": 4,
+      "val_macro_f1": 1.0,
+      "macro_f1": 0.8155916040767001,
+      "accuracy": 0.8384030418250951,
+      "auc": 0.9928152514661986,
+      "errors": 85,
+      "missed_drones": 0,
+      "false_alarms": 85,
+      "time_s": 9.9,
+      "train_loss": [
+        0.0608,
+        0.001
+      ],
+      "n_parameters": 11177538
+    },
+    {
+      "test_fold": 0,
+      "seed": 5,
+      "val_macro_f1": 1.0,
+      "macro_f1": 0.9960551380701675,
+      "accuracy": 0.9961977186311787,
+      "auc": 0.9999550015749449,
+      "errors": 2,
+      "missed_drones": 1,
+      "false_alarms": 1,
+      "time_s": 9.7,
+      "train_loss": [
+        0.0432,
+        0.001
+      ],
+      "n_parameters": 11177538
+    },
+    {
+      "test_fold": 0,
+      "seed": 6,
+      "val_macro_f1": 1.0,
+      "macro_f1": 0.8921332008265896,
+      "accuracy": 0.9011406844106464,
+      "auc": 0.9970001049963251,
+      "errors": 52,
+      "missed_drones": 0,
+      "false_alarms": 52,
+      "time_s": 10.0,
+      "train_loss": [
+        0.0376,
+        0.0014
+      ],
+      "n_parameters": 11177538
+    },
+    {
+      "test_fold": 0,
+      "seed": 7,
+      "val_macro_f1": 1.0,
+      "macro_f1": 0.9680267456880176,
+      "accuracy": 0.9695817490494296,
+      "auc": 1.0,
+      "errors": 16,
+      "missed_drones": 0,
+      "false_alarms": 16,
+      "time_s": 10.1,
+      "train_loss": [
+        0.0382,
+        0.0009
+      ],
+      "n_parameters": 11177538
+    },
+    {
+      "test_fold": 0,
+      "seed": 8,
+      "val_macro_f1": 1.0,
+      "macro_f1": 0.9372930567039053,
+      "accuracy": 0.94106463878327,
+      "auc": 0.9977500787472439,
+      "errors": 31,
+      "missed_drones": 1,
+      "false_alarms": 30,
+      "time_s": 9.8,
+      "train_loss": [
+        0.0403,
+        0.0012
+      ],
+      "n_parameters": 11177538
+    },
+    {
+      "test_fold": 0,
+      "seed": 9,
+      "val_macro_f1": 1.0,
+      "macro_f1": 0.9400327308166154,
+      "accuracy": 0.94106463878327,
+      "auc": 0.9952001679941201,
+      "errors": 31,
+      "missed_drones": 31,
+      "false_alarms": 0,
+      "time_s": 10.3,
+      "train_loss": [
+        0.0533,
+        0.0015
+      ],
+      "n_parameters": 11177538
+    }
+  ],
+  "rotation": {
+    "whole": [
+      {
+        "test_fold": 0,
+        "seed": 470,
+        "val_macro_f1": 1.0,
+        "macro_f1": 0.9960491527460642,
+        "accuracy": 0.9961977186311787,
+        "auc": 0.9996550120745774,
+        "errors": 2,
+        "missed_drones": 0,
+        "false_alarms": 2,
+        "time_s": 11.3,
+        "train_loss": [
+          0.0459,
+          0.0017
+        ],
+        "n_parameters": 11177538
+      },
+      {
+        "test_fold": 0,
+        "seed": 0,
+        "val_macro_f1": 1.0,
+        "macro_f1": 0.8677118680136661,
+        "accuracy": 0.876425855513308,
+        "auc": 0.9770958016469424,
+        "errors": 65,
+        "missed_drones": 15,
+        "false_alarms": 50,
+        "time_s": 10.2,
+        "train_loss": [
+          0.0504,
+          0.0012
+        ],
+        "n_parameters": 11177538
+      },
+      {
+        "test_fold": 0,
+        "seed": 1,
+        "val_macro_f1": 1.0,
+        "macro_f1": 0.9764982723698321,
+        "accuracy": 0.9771863117870723,
+        "auc": 0.9982300619478318,
+        "errors": 12,
+        "missed_drones": 11,
+        "false_alarms": 1,
+        "time_s": 10.2,
+        "train_loss": [
+          0.0368,
+          0.0051
+        ],
+        "n_parameters": 11177538
+      },
+      {
+        "test_fold": 1,
+        "seed": 470,
+        "val_macro_f1": 0.8305283544807862,
+        "macro_f1": 0.746266978582957,
+        "accuracy": 0.747148288973384,
+        "auc": 1.0,
+        "errors": 133,
+        "missed_drones": 133,
+        "false_alarms": 0,
+        "time_s": 10.1,
+        "train_loss": [
+          0.0401,
+          0.0011
+        ],
+        "n_parameters": 11177538
+      },
+      {
+        "test_fold": 1,
+        "seed": 0,
+        "val_macro_f1": 0.93507475352167,
+        "macro_f1": 0.9980230543434548,
+        "accuracy": 0.9980988593155894,
+        "auc": 1.0,
+        "errors": 1,
+        "missed_drones": 0,
+        "false_alarms": 1,
+        "time_s": 10.2,
+        "train_loss": [
+          0.0483,
+          0.0012
+        ],
+        "n_parameters": 11177538
+      },
+      {
+        "test_fold": 1,
+        "seed": 1,
+        "val_macro_f1": 0.8997478301665494,
+        "macro_f1": 1.0,
+        "accuracy": 1.0,
+        "auc": 1.0,
+        "errors": 0,
+        "missed_drones": 0,
+        "false_alarms": 0,
+        "time_s": 11.1,
+        "train_loss": [
+          0.0399,
+          0.0092
+        ],
+        "n_parameters": 11177538
+      },
+      {
+        "test_fold": 2,
+        "seed": 470,
+        "val_macro_f1": 0.8060836501901141,
+        "macro_f1": 0.8126045165699661,
+        "accuracy": 0.8136882129277566,
+        "auc": 0.9494667686630968,
+        "errors": 98,
+        "missed_drones": 79,
+        "false_alarms": 19,
+        "time_s": 10.9,
+        "train_loss": [
+          0.0342,
+          0.0007
+        ],
+        "n_parameters": 11177538
+      },
+      {
+        "test_fold": 2,
+        "seed": 0,
+        "val_macro_f1": 1.0,
+        "macro_f1": 0.8906596452328159,
+        "accuracy": 0.8973384030418251,
+        "auc": 0.9787157449489268,
+        "errors": 54,
+        "missed_drones": 12,
+        "false_alarms": 42,
+        "time_s": 11.1,
+        "train_loss": [
+          0.0486,
+          0.0009
+        ],
+        "n_parameters": 11177538
+      },
+      {
+        "test_fold": 2,
+        "seed": 1,
+        "val_macro_f1": 1.0,
+        "macro_f1": 0.9980260812458954,
+        "accuracy": 0.9980988593155894,
+        "auc": 1.0,
+        "errors": 1,
+        "missed_drones": 0,
+        "false_alarms": 1,
+        "time_s": 10.5,
+        "train_loss": [
+          0.044,
+          0.0047
+        ],
+        "n_parameters": 11177538
+      },
+      {
+        "test_fold": 3,
+        "seed": 470,
+        "val_macro_f1": 0.8996397902462245,
+        "macro_f1": 0.7244791060412059,
+        "accuracy": 0.7262357414448669,
+        "auc": 0.9978818651604374,
+        "errors": 144,
+        "missed_drones": 144,
+        "false_alarms": 0,
+        "time_s": 10.7,
+        "train_loss": [
+          0.0354,
+          0.001
+        ],
+        "n_parameters": 11177538
+      },
+      {
+        "test_fold": 3,
+        "seed": 0,
+        "val_macro_f1": 0.8530261880610364,
+        "macro_f1": 0.7244791060412059,
+        "accuracy": 0.7262357414448669,
+        "auc": 1.0,
+        "errors": 144,
+        "missed_drones": 144,
+        "false_alarms": 0,
+        "time_s": 10.5,
+        "train_loss": [
+          0.0576,
+          0.0042
+        ],
+        "n_parameters": 11177538
+      },
+      {
+        "test_fold": 3,
+        "seed": 1,
+        "val_macro_f1": 0.7942491363543995,
+        "macro_f1": 0.7850771094357362,
+        "accuracy": 0.785171102661597,
+        "auc": 1.0,
+        "errors": 113,
+        "missed_drones": 113,
+        "false_alarms": 0,
+        "time_s": 10.6,
+        "train_loss": [
+          0.0442,
+          0.0009
+        ],
+        "n_parameters": 11177538
+      },
+      {
+        "test_fold": 4,
+        "seed": 470,
+        "val_macro_f1": 0.8663617886178863,
+        "macro_f1": 0.6534987541528239,
+        "accuracy": 0.660952380952381,
+        "auc": 0.9959762493218397,
+        "errors": 178,
+        "missed_drones": 178,
+        "false_alarms": 0,
+        "time_s": 10.6,
+        "train_loss": [
+          0.0431,
+          0.0021
+        ],
+        "n_parameters": 11177538
+      },
+      {
+        "test_fold": 4,
+        "seed": 0,
+        "val_macro_f1": 0.6824663294406628,
+        "macro_f1": 0.6074991400068799,
+        "accuracy": 0.6895238095238095,
+        "auc": 0.923654228705769,
+        "errors": 163,
+        "missed_drones": 12,
+        "false_alarms": 151,
+        "time_s": 10.6,
+        "train_loss": [
+          0.0479,
+          0.0018
+        ],
+        "n_parameters": 11177538
+      },
+      {
+        "test_fold": 4,
+        "seed": 1,
+        "val_macro_f1": 0.9566708602923557,
+        "macro_f1": 0.7496587496587497,
+        "accuracy": 0.7504761904761905,
+        "auc": 0.9986587497739466,
+        "errors": 131,
+        "missed_drones": 131,
+        "false_alarms": 0,
+        "time_s": 10.6,
+        "train_loss": [
+          0.0424,
+          0.0011
+        ],
+        "n_parameters": 11177538
+      }
+    ],
+    "crop": [
+      {
+        "test_fold": 0,
+        "seed": 470,
+        "val_macro_f1": 1.0,
+        "macro_f1": 0.9882168458781362,
+        "accuracy": 0.9885931558935361,
+        "auc": 1.0,
+        "errors": 6,
+        "missed_drones": 6,
+        "false_alarms": 0,
+        "time_s": 10.4,
+        "train_loss": [
+          0.0456,
+          0.004
+        ],
+        "n_parameters": 11177538
+      },
+      {
+        "test_fold": 0,
+        "seed": 0,
+        "val_macro_f1": 1.0,
+        "macro_f1": 1.0,
+        "accuracy": 1.0,
+        "auc": 1.0,
+        "errors": 0,
+        "missed_drones": 0,
+        "false_alarms": 0,
+        "time_s": 10.2,
+        "train_loss": [
+          0.0496,
+          0.0012
+        ],
+        "n_parameters": 11177538
+      },
+      {
+        "test_fold": 0,
+        "seed": 1,
+        "val_macro_f1": 1.0,
+        "macro_f1": 0.9980260812458954,
+        "accuracy": 0.9980988593155894,
+        "auc": 1.0,
+        "errors": 1,
+        "missed_drones": 0,
+        "false_alarms": 1,
+        "time_s": 10.3,
+        "train_loss": [
+          0.0459,
+          0.0073
+        ],
+        "n_parameters": 11177538
+      },
+      {
+        "test_fold": 1,
+        "seed": 470,
+        "val_macro_f1": 0.8664858435831979,
+        "macro_f1": 1.0,
+        "accuracy": 1.0,
+        "auc": 1.0,
+        "errors": 0,
+        "missed_drones": 0,
+        "false_alarms": 0,
+        "time_s": 9.9,
+        "train_loss": [
+          0.0429,
+          0.002
+        ],
+        "n_parameters": 11177538
+      },
+      {
+        "test_fold": 1,
+        "seed": 0,
+        "val_macro_f1": 0.9300996677740865,
+        "macro_f1": 1.0,
+        "accuracy": 1.0,
+        "auc": 1.0,
+        "errors": 0,
+        "missed_drones": 0,
+        "false_alarms": 0,
+        "time_s": 10.0,
+        "train_loss": [
+          0.0465,
+          0.0017
+        ],
+        "n_parameters": 11177538
+      },
+      {
+        "test_fold": 1,
+        "seed": 1,
+        "val_macro_f1": 0.885268071369367,
+        "macro_f1": 0.9980260812458954,
+        "accuracy": 0.9980988593155894,
+        "auc": 1.0,
+        "errors": 1,
+        "missed_drones": 1,
+        "false_alarms": 0,
+        "time_s": 10.3,
+        "train_loss": [
+          0.0445,
+          0.007
+        ],
+        "n_parameters": 11177538
+      },
+      {
+        "test_fold": 2,
+        "seed": 470,
+        "val_macro_f1": 0.8381919186435771,
+        "macro_f1": 0.9341958083127282,
+        "accuracy": 0.935361216730038,
+        "auc": 0.9945851895183668,
+        "errors": 34,
+        "missed_drones": 32,
+        "false_alarms": 2,
+        "time_s": 10.3,
+        "train_loss": [
+          0.0349,
+          0.0007
+        ],
+        "n_parameters": 11177538
+      },
+      {
+        "test_fold": 2,
+        "seed": 0,
+        "val_macro_f1": 0.9980260812458954,
+        "macro_f1": 0.9940691630303645,
+        "accuracy": 0.9942965779467681,
+        "auc": 1.0,
+        "errors": 3,
+        "missed_drones": 0,
+        "false_alarms": 3,
+        "time_s": 10.2,
+        "train_loss": [
+          0.0504,
+          0.001
+        ],
+        "n_parameters": 11177538
+      },
+      {
+        "test_fold": 2,
+        "seed": 1,
+        "val_macro_f1": 1.0,
+        "macro_f1": 0.9861175521345866,
+        "accuracy": 0.9866920152091255,
+        "auc": 0.9998950036748714,
+        "errors": 7,
+        "missed_drones": 0,
+        "false_alarms": 7,
+        "time_s": 10.3,
+        "train_loss": [
+          0.0531,
+          0.0046
+        ],
+        "n_parameters": 11177538
+      },
+      {
+        "test_fold": 3,
+        "seed": 470,
+        "val_macro_f1": 0.7258645809370448,
+        "macro_f1": 0.994087119437939,
+        "accuracy": 0.9942965779467681,
+        "auc": 0.9999699555341907,
+        "errors": 3,
+        "missed_drones": 3,
+        "false_alarms": 0,
+        "time_s": 10.2,
+        "train_loss": [
+          0.0391,
+          0.0011
+        ],
+        "n_parameters": 11177538
+      },
+      {
+        "test_fold": 3,
+        "seed": 0,
+        "val_macro_f1": 0.6513517424065356,
+        "macro_f1": 0.9980260812458954,
+        "accuracy": 0.9980988593155894,
+        "auc": 0.9998047109722389,
+        "errors": 1,
+        "missed_drones": 1,
+        "false_alarms": 0,
+        "time_s": 10.3,
+        "train_loss": [
+          0.0521,
+          0.0033
+        ],
+        "n_parameters": 11177538
+      },
+      {
+        "test_fold": 3,
+        "seed": 1,
+        "val_macro_f1": 0.625175217269414,
+        "macro_f1": 0.9764982723698321,
+        "accuracy": 0.9771863117870723,
+        "auc": 1.0,
+        "errors": 12,
+        "missed_drones": 12,
+        "false_alarms": 0,
+        "time_s": 10.5,
+        "train_loss": [
+          0.0458,
+          0.0008
+        ],
+        "n_parameters": 11177538
+      },
+      {
+        "test_fold": 4,
+        "seed": 470,
+        "val_macro_f1": 0.9980260812458954,
+        "macro_f1": 0.9322628092410117,
+        "accuracy": 0.9333333333333333,
+        "auc": 0.9821116402435348,
+        "errors": 35,
+        "missed_drones": 35,
+        "false_alarms": 0,
+        "time_s": 10.3,
+        "train_loss": [
+          0.0414,
+          0.0021
+        ],
+        "n_parameters": 11177538
+      },
+      {
+        "test_fold": 4,
+        "seed": 0,
+        "val_macro_f1": 0.9960551380701675,
+        "macro_f1": 0.862437405380226,
+        "accuracy": 0.8628571428571429,
+        "auc": 0.9403219000542529,
+        "errors": 72,
+        "missed_drones": 72,
+        "false_alarms": 0,
+        "time_s": 10.2,
+        "train_loss": [
+          0.0484,
+          0.0014
+        ],
+        "n_parameters": 11177538
+      },
+      {
+        "test_fold": 4,
+        "seed": 1,
+        "val_macro_f1": 0.9821220189202968,
+        "macro_f1": 0.7056840624209937,
+        "accuracy": 0.7085714285714285,
+        "auc": 0.950494303454096,
+        "errors": 153,
+        "missed_drones": 153,
+        "false_alarms": 0,
+        "time_s": 9.9,
+        "train_loss": [
+          0.0462,
+          0.001
+        ],
+        "n_parameters": 11177538
+      }
+    ]
+  },
+  "pointing_game": {
+    "n_frames": 523,
+    "fine_tuned": 0.8126195028680688,
+    "frozen_embedding_lr": 0.40152963671128106,
+    "fine_tuned_drone": 0.8717948717948718,
+    "fine_tuned_bird": 0.7251184834123223,
+    "frozen_drone": 0.17307692307692307,
+    "frozen_bird": 0.7393364928909952,
+    "chance": 0.19949120074621546
+  }
+}

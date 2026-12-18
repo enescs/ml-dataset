@@ -1,0 +1,128 @@
+{
+  "grid": [
+    {
+      "max_depth": 2,
+      "class_weight": "None",
+      "cv_macro_f1": 0.7997919833955897,
+      "cv_std": 0.16135554033089317
+    },
+    {
+      "max_depth": 2,
+      "class_weight": "balanced",
+      "cv_macro_f1": 0.7403427962847605,
+      "cv_std": 0.24012777867845786
+    },
+    {
+      "max_depth": 3,
+      "class_weight": "None",
+      "cv_macro_f1": 0.8042969022187899,
+      "cv_std": 0.1305635310184831
+    },
+    {
+      "max_depth": 3,
+      "class_weight": "balanced",
+      "cv_macro_f1": 0.7583682439163064,
+      "cv_std": 0.22802190564889677
+    },
+    {
+      "max_depth": 4,
+      "class_weight": "None",
+      "cv_macro_f1": 0.819946323240711,
+      "cv_std": 0.15785696113391853
+    },
+    {
+      "max_depth": 4,
+      "class_weight": "balanced",
+      "cv_macro_f1": 0.8560150920808143,
+      "cv_std": 0.08565880398491209
+    },
+    {
+      "max_depth": 5,
+      "class_weight": "None",
+      "cv_macro_f1": 0.8014666242751368,
+      "cv_std": 0.14725284462123103
+    },
+    {
+      "max_depth": 5,
+      "class_weight": "balanced",
+      "cv_macro_f1": 0.8602677634237832,
+      "cv_std": 0.08737387916783025
+    },
+    {
+      "max_depth": 6,
+      "class_weight": "None",
+      "cv_macro_f1": 0.8014666242751368,
+      "cv_std": 0.14725284462123103
+    },
+    {
+      "max_depth": 6,
+      "class_weight": "balanced",
+      "cv_macro_f1": 0.8602677634237832,
+      "cv_std": 0.08737387916783025
+    },
+    {
+      "max_depth": 8,
+      "class_weight": "None",
+      "cv_macro_f1": 0.8014666242751368,
+      "cv_std": 0.14725284462123103
+    },
+    {
+      "max_depth": 8,
+      "class_weight": "balanced",
+      "cv_macro_f1": 0.8602677634237832,
+      "cv_std": 0.08737387916783025
+    },
+    {
+      "max_depth": 10,
+      "class_weight": "None",
+      "cv_macro_f1": 0.8014666242751368,
+      "cv_std": 0.14725284462123103
+    },
+    {
+      "max_depth": 10,
+      "class_weight": "balanced",
+      "cv_macro_f1": 0.8602677634237832,
+      "cv_std": 0.08737387916783025
+    },
+    {
+      "max_depth": 12,
+      "class_weight": "None",
+      "cv_macro_f1": 0.8014666242751368,
+      "cv_std": 0.14725284462123103
+    },
+    {
+      "max_depth": 12,
+      "class_weight": "balanced",
+      "cv_macro_f1": 0.8602677634237832,
+      "cv_std": 0.08737387916783025
+    },
+    {
+      "max_depth": null,
+      "class_weight": "None",
+      "cv_macro_f1": 0.8014666242751368,
+      "cv_std": 0.14725284462123103
+    },
+    {
+      "max_depth": null,
+      "class_weight": "balanced",
+      "cv_macro_f1": 0.8602677634237832,
+      "cv_std": 0.08737387916783025
+    }
+  ],
+  "selected": {
+    "max_depth": 5,
+    "class_weight": "balanced",
+    "cv_macro_f1": 0.8602677634237832,
+    "cv_std": 0.08737387916783025
+  },
+  "test": {
+    "macro_f1": 0.8256785326552768,
+    "accuracy": 0.8346007604562737,
+    "auc": 0.8212737554185604,
+    "drone_recall": 0.8913738019169329,
+    "bird_recall": 0.7511737089201878,
+    "errors": 87,
+    "missed_drones": 34,
+    "false_alarms": 53
+  }
+}

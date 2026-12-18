@@ -1,0 +1,43 @@
+frames 2629 | pseudo-videos 89 | fold sizes [526, 526, 526, 526, 525] | device cuda
+frames with a box 2623 | median box area 0.118 of the frame
+images loaded (2629, 3, 224, 224) + crops in 21.9 s
+full    test fold 0 seed 470 | val 1.0000 | test F1 0.9960 (2 err) | 11.4 s
+partial test fold 0 seed 470 | val 1.0000 | test F1 0.9980 (1 err) | 35.0 s
+full    test fold 0 seed   0 | val 1.0000 | test F1 0.8677 (65 err) | 11.1 s
+partial test fold 0 seed   0 | val 1.0000 | test F1 0.8834 (60 err) | 35.4 s
+full    test fold 0 seed   1 | val 1.0000 | test F1 0.9765 (12 err) | 10.0 s
+partial test fold 0 seed   1 | val 1.0000 | test F1 0.9721 (14 err) | 37.8 s
+ens3    test fold 0          | test F1 0.9803 (10 err)
+full    test fold 1 seed 470 | val 0.8305 | test F1 0.7463 (133 err) | 10.1 s
+partial test fold 1 seed 470 | val 0.9980 | test F1 1.0000 (0 err) | 39.3 s
+full    test fold 1 seed   0 | val 0.9351 | test F1 0.9980 (1 err) | 9.9 s
+partial test fold 1 seed   0 | val 0.9980 | test F1 1.0000 (0 err) | 37.7 s
+full    test fold 1 seed   1 | val 0.8997 | test F1 1.0000 (0 err) | 9.9 s
+partial test fold 1 seed   1 | val 0.9980 | test F1 1.0000 (0 err) | 39.0 s
+ens3    test fold 1          | test F1 1.0000 (0 err)
+full    test fold 2 seed 470 | val 0.8061 | test F1 0.8126 (98 err) | 10.3 s
+partial test fold 2 seed 470 | val 0.8061 | test F1 0.9649 (18 err) | 38.7 s
+full    test fold 2 seed   0 | val 1.0000 | test F1 0.8907 (54 err) | 10.4 s
+partial test fold 2 seed   0 | val 1.0000 | test F1 0.9941 (3 err) | 39.3 s
+full    test fold 2 seed   1 | val 1.0000 | test F1 0.9980 (1 err) | 10.2 s
+partial test fold 2 seed   1 | val 1.0000 | test F1 0.8788 (58 err) | 39.3 s
+ens3    test fold 2          | test F1 0.9449 (28 err)
+full    test fold 3 seed 470 | val 0.8996 | test F1 0.7245 (144 err) | 10.1 s
+partial test fold 3 seed 470 | val 0.8474 | test F1 1.0000 (0 err) | 43.7 s
+full    test fold 3 seed   0 | val 0.8530 | test F1 0.7245 (144 err) | 10.4 s
+partial test fold 3 seed   0 | val 0.6296 | test F1 0.9941 (3 err) | 38.9 s
+full    test fold 3 seed   1 | val 0.7942 | test F1 0.7851 (113 err) | 10.4 s
+partial test fold 3 seed   1 | val 0.9418 | test F1 1.0000 (0 err) | 37.4 s
+ens3    test fold 3          | test F1 0.7245 (144 err)
+full    test fold 4 seed 470 | val 0.8664 | test F1 0.6535 (178 err) | 10.5 s
+partial test fold 4 seed 470 | val 0.9980 | test F1 0.9961 (2 err) | 37.8 s
+full    test fold 4 seed   0 | val 0.6825 | test F1 0.6075 (163 err) | 10.4 s
+partial test fold 4 seed   0 | val 0.9686 | test F1 1.0000 (0 err) | 39.6 s
+full    test fold 4 seed   1 | val 0.9567 | test F1 0.7497 (131 err) | 10.4 s
+partial test fold 4 seed   1 | val 0.9980 | test F1 0.9921 (4 err) | 38.4 s
+ens3    test fold 4          | test F1 0.9380 (32 err)
+full runs identical to deep.py: True 15 / 15
+full    mean 0.8354 sd 0.1311 min 0.6075
+partial mean 0.9782 sd 0.0395 min 0.8788
+ens3    mean 0.9175 sd 0.0992 min 0.7245
+written deep_variants.json

@@ -1,0 +1,9 @@
+# Second environment, used only for the MLP row (U7 environment): compare.py and seeds.py on the CPU
+# Python 3.11.6; CPU build of PyTorch
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.9.1
+joblib==1.6.0
+threadpoolctl==3.8.0
+pillow==12.3.0
+torch==2.15.0

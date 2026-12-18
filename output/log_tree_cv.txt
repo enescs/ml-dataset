@@ -1,0 +1,8 @@
+{'frames': 2629, 'bird': 1062, 'drone': 1567, 'pseudo_videos': 89, 'dev': 2103, 'test': 526, 'test_videos': 19, 'fold_sizes': [526, 526, 526, 526, 525]}
+{'max_depth': 5, 'class_weight': 'balanced', 'cv_macro_f1': 0.8602677634237832, 'cv_std': 0.08737387916783025}
+{'max_depth': 6, 'class_weight': 'balanced', 'cv_macro_f1': 0.8602677634237832, 'cv_std': 0.08737387916783025}
+{'max_depth': 8, 'class_weight': 'balanced', 'cv_macro_f1': 0.8602677634237832, 'cv_std': 0.08737387916783025}
+{'max_depth': 10, 'class_weight': 'balanced', 'cv_macro_f1': 0.8602677634237832, 'cv_std': 0.08737387916783025}
+{'max_depth': 12, 'class_weight': 'balanced', 'cv_macro_f1': 0.8602677634237832, 'cv_std': 0.08737387916783025}
+{'max_depth': None, 'class_weight': 'balanced', 'cv_macro_f1': 0.8602677634237832, 'cv_std': 0.08737387916783025}
+selected {'max_depth': 5, 'class_weight': 'balanced', 'cv_macro_f1': 0.8602677634237832, 'cv_std': 0.08737387916783025} test {'macro_f1': 0.8257, 'accuracy': 0.8346, 'auc': 0.8213, 'drone_recall': 0.8914, 'bird_recall': 0.7512, 'errors': 87, 'missed_drones': 34, 'false_alarms': 53}

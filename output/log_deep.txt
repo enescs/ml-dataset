@@ -1,0 +1,50 @@
+frames 2629 | pseudo-videos 89 | fold sizes [526, 526, 526, 526, 525] | device cuda
+frames with a box 2623 | median box area 0.118 of the frame
+images loaded (2629, 3, 224, 224) + crops in 29.7 s
+Fine-tuned ResNet18 (lr 1e-4, 2 epochs)              val 1.0000 | test F1 0.9960 (2 err) | 11.3 s | loss [0.0459, 0.0017]
+Fine-tuned ResNet18 (lr 1e-3, 2 epochs)              val 0.6546 | test F1 0.8111 (97 err) | 10.6 s | loss [0.1025, 0.0844]
+Fine-tuned ResNet18 (lr 1e-4, 5 epochs)              val 1.0000 | test F1 0.9960 (2 err) | 23.1 s | loss [0.0459, 0.0017, 0.0004, 0.0004, 0.0003]
+Fine-tuned ResNet18 (lr 1e-4, 2 epochs, 300 frames)  val 0.9222 | test F1 0.6824 (134 err) | 3.1 s | loss [0.1888, 0.0131]
+U9 form reproduced (F1 0.996, 2 errors): True
+seed 0 test F1 0.8677 (65 err)
+seed 1 test F1 0.9765 (12 err)
+seed 2 test F1 0.8450 (75 err)
+seed 3 test F1 1.0000 (0 err)
+seed 4 test F1 0.8156 (85 err)
+seed 5 test F1 0.9961 (2 err)
+seed 6 test F1 0.8921 (52 err)
+seed 7 test F1 0.9680 (16 err)
+seed 8 test F1 0.9373 (31 err)
+seed 9 test F1 0.9400 (31 err)
+whole test fold 0 seed 470 | val 1.0000 | test F1 0.9960 (2 err)
+whole test fold 0 seed   0 | val 1.0000 | test F1 0.8677 (65 err)
+whole test fold 0 seed   1 | val 1.0000 | test F1 0.9765 (12 err)
+whole test fold 1 seed 470 | val 0.8305 | test F1 0.7463 (133 err)
+whole test fold 1 seed   0 | val 0.9351 | test F1 0.9980 (1 err)
+whole test fold 1 seed   1 | val 0.8997 | test F1 1.0000 (0 err)
+whole test fold 2 seed 470 | val 0.8061 | test F1 0.8126 (98 err)
+whole test fold 2 seed   0 | val 1.0000 | test F1 0.8907 (54 err)
+whole test fold 2 seed   1 | val 1.0000 | test F1 0.9980 (1 err)
+whole test fold 3 seed 470 | val 0.8996 | test F1 0.7245 (144 err)
+whole test fold 3 seed   0 | val 0.8530 | test F1 0.7245 (144 err)
+whole test fold 3 seed   1 | val 0.7942 | test F1 0.7851 (113 err)
+whole test fold 4 seed 470 | val 0.8664 | test F1 0.6535 (178 err)
+whole test fold 4 seed   0 | val 0.6825 | test F1 0.6075 (163 err)
+whole test fold 4 seed   1 | val 0.9567 | test F1 0.7497 (131 err)
+crop  test fold 0 seed 470 | val 1.0000 | test F1 0.9882 (6 err)
+crop  test fold 0 seed   0 | val 1.0000 | test F1 1.0000 (0 err)
+crop  test fold 0 seed   1 | val 1.0000 | test F1 0.9980 (1 err)
+crop  test fold 1 seed 470 | val 0.8665 | test F1 1.0000 (0 err)
+crop  test fold 1 seed   0 | val 0.9301 | test F1 1.0000 (0 err)
+crop  test fold 1 seed   1 | val 0.8853 | test F1 0.9980 (1 err)
+crop  test fold 2 seed 470 | val 0.8382 | test F1 0.9342 (34 err)
+crop  test fold 2 seed   0 | val 0.9980 | test F1 0.9941 (3 err)
+crop  test fold 2 seed   1 | val 1.0000 | test F1 0.9861 (7 err)
+crop  test fold 3 seed 470 | val 0.7259 | test F1 0.9941 (3 err)
+crop  test fold 3 seed   0 | val 0.6514 | test F1 0.9980 (1 err)
+crop  test fold 3 seed   1 | val 0.6252 | test F1 0.9765 (12 err)
+crop  test fold 4 seed 470 | val 0.9980 | test F1 0.9323 (35 err)
+crop  test fold 4 seed   0 | val 0.9961 | test F1 0.8624 (72 err)
+crop  test fold 4 seed   1 | val 0.9821 | test F1 0.7057 (153 err)
+pointing game {'n_frames': 523, 'fine_tuned': 0.8126195028680688, 'frozen_embedding_lr': 0.40152963671128106, 'fine_tuned_drone': 0.8717948717948718, 'fine_tuned_bird': 0.7251184834123223, 'frozen_drone': 0.17307692307692307, 'frozen_bird': 0.7393364928909952, 'chance': 0.19949120074621546}
+written deep_results.json, deep_testscores.npz, cam_examples.npz

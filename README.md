@@ -53,6 +53,9 @@ python deep_variants.py                                               # 5. layer
 python unsupervised.py                                                # 6. clustering (k-means, Ward)
 python analysis.py                                                    # 7. merged statistics + paper/fig_*.pdf
 ```
+`code/demo.ipynb` is a short live demo (about 1 min on the GPU): it rebuilds the split, retrains the classical models and one
+U9 fine-tuning run, and loads the slow robustness results from `output/`. Use the main environment as its kernel.
+
 Then build the paper in `paper/` with any LaTeX distribution (IEEEtran class), e.g. `tectonic -X compile main.tex`.
 
 ## Outputs (`output/`)

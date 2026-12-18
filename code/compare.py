@@ -139,7 +139,7 @@ def train(model, tdl, vdl, pw, lr=1e-3, n_epoch=200, patience=4):
 def fit_mlp(tr, va):
     sc = StandardScaler().fit(EMB[tr]); T = lambda X: sc.transform(X).astype(np.float32)
     pw = torch.tensor((y[tr] == 0).sum() / (y[tr] == 1).sum(), dtype=torch.float32)
-    set_seed(); m = MLP(EMB.shape[1])
+    set_seed(SEED); m = MLP(EMB.shape[1])   # SEED read at call time, so seeds.py varies the initialisation too
     be, hist = train(m, loader(T(EMB[tr]), y[tr], True), loader(T(EMB[va]), y[va], False), pw)
     _, pv = evaluate(m, loader(T(EMB[va]), y[va], False), pw)
     ths = np.arange(0.05, 0.96, 0.01)

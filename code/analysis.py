@@ -227,15 +227,15 @@ im = ax.imshow(E, cmap="Blues", vmin=0, vmax=1, aspect="auto")
 for r in range(E.shape[0]):
     for c in range(E.shape[1]):
         n = err_by_video[rows_v[r]][c]
-        if n: ax.text(c, r, str(n), ha="center", va="center", fontsize=5.2, color="white" if E[r, c] > 0.55 else INK)
-ax.set_yticks(range(len(rows_v))); ax.set_yticklabels(rows_v, fontsize=6.8)
-ax.set_xticks(range(len(vid_ids))); ax.set_xticklabels([str(n) for n in VID["n"]], fontsize=5.2)
+        if n: ax.text(c, r, str(n), ha="center", va="center", fontsize=6.3, color="white" if E[r, c] > 0.55 else INK)
+ax.set_yticks(range(len(rows_v))); ax.set_yticklabels(rows_v, fontsize=7.3)
+ax.set_xticks(range(len(vid_ids))); ax.set_xticklabels([str(n) for n in VID["n"]], fontsize=6.2, rotation=90)
 nd = sum(1 for c in VID["cls"] if c == 1)
 ax.axvline(nd - 0.5, color=INK, lw=0.8)
-ax.set_xlabel(f"test pseudo-videos (frames per video); left {nd}: drone, right {len(vid_ids) - nd}: bird", fontsize=6.8)
+ax.set_xlabel(f"test pseudo-videos (frames per video); left {nd}: drone, right {len(vid_ids) - nd}: bird", fontsize=7.2)
 for s in ax.spines.values(): s.set_visible(False)
 ax.tick_params(length=0)
-cb = fig.colorbar(im, ax=ax, fraction=0.035, pad=0.015); cb.ax.tick_params(labelsize=6); cb.set_label("error rate", fontsize=6.5); cb.outline.set_visible(False)
+cb = fig.colorbar(im, ax=ax, fraction=0.035, pad=0.015); cb.ax.tick_params(labelsize=6.5); cb.set_label("error rate", fontsize=7); cb.outline.set_visible(False)
 fig.tight_layout(pad=0.3); fig.savefig(PAPER / "fig_videos.pdf"); plt.close(fig)
 
 # ---- Fig. 4: error examples with class activation maps (frozen embedding + LR vs fine-tuned) ----

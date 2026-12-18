@@ -10,6 +10,8 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage{xcolor}
 \newcommand{\best}[1]{\textbf{#1}}
+\newcommand{\bestm}[1]{{\boldmath$#1$}}
+\setlength{\emergencystretch}{1.5em}
 
 \begin{document}
 
@@ -23,18 +25,19 @@ Student ID 241101008}}
 \maketitle
 
 \begin{abstract}
-Telling a small drone from a bird in a camera frame is a basic step of counter-UAV surveillance. We compare eight methods
+Telling a small drone from a bird in a camera frame is a basic step of counter-drone (counter-UAV) surveillance. We compare eight methods
 built during one term on the same 2,629 frames of a public drone-vs-bird dataset: $k$-nearest neighbours, logistic
-regression, a decision tree, a random forest, gradient boosting, an RBF support vector machine and a multilayer perceptron,
-all on frozen ImageNet ResNet18 embeddings, and a ResNet18 fine-tuned end to end. Because the frames come from videos, all
+regression, a decision tree, a random forest, gradient boosting, an RBF support vector machine and a multilayer perceptron
+on frozen ImageNet ResNet18 embeddings, and a ResNet18 fine-tuned end to end. Because the frames come from videos, all
 methods share one split that keeps every pseudo-video (found by perceptual hashing) on one side. On the held-out fold
 (526 frames, 19 videos) the fine-tuned network scores the highest macro F1 (0.996), but a bootstrap over test videos
-cannot separate it from the forest, SVM or MLP. With ten seeds its mean falls to $0.924 \pm 0.062$, and with each fold
-used as test in turn it falls to $0.835 \pm 0.131$. In most failures the ROC-AUC stays above 0.99, so the network ranks
-frames correctly but its decision threshold moves when a whole unseen video shifts. Training only the last residual
-stage, with frozen BatchNorm statistics and augmentation, gives $0.978 \pm 0.040$. This is level with the frozen-feature SVM
-($0.986 \pm 0.021$) and logistic regression ($0.988 \pm 0.012$), which cost far less. Class activation maps show that the
-fine-tuned network looks at the object in 81\,\% of test frames, against 40\,\% for the frozen embedding.
+separates it only from the decision tree. Over ten seeds its mean is $0.924 \pm 0.062$, and with each of the five folds
+used as test (three seeds each) it falls to $0.835 \pm 0.131$. In 11 of these 15 runs the ROC-AUC is still at least 0.99:
+the network mostly ranks frames correctly, but a whole unseen video can fall on the wrong side of its threshold. Training
+only the last residual stage, with frozen BatchNorm statistics and augmentation, gives a rotation mean of
+$0.978 \pm 0.040$, level with the much cheaper frozen-feature SVM ($0.986 \pm 0.021$) and logistic regression
+($0.988 \pm 0.012$). Class activation maps show that the fine-tuned network looks at the object in 81\,\% of test frames,
+against 40\,\% for the frozen embedding.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -42,30 +45,31 @@ drone detection, transfer learning, group cross-validation, data leakage, model 
 \end{IEEEkeywords}
 
 \section{Introduction}
-Small consumer drones are cheap, fast and easy to fly into restricted airspace. Optical counter-UAV systems must therefore
-decide quickly whether a small flying object is a drone or a bird. Birds are the most common source of false alarms
+Small consumer drones (unmanned aerial vehicles, UAVs) are cheap, fast and easy to fly into restricted airspace. Optical
+counter-UAV systems must therefore
+decide quickly whether a small flying object is a drone or a bird. Birds are a major source of false alarms
 \cite{coluccia2017dvb,taha2019droneml}. A missed drone is a security failure, while frequent false alarms on birds make
 operators stop trusting the system, so both errors matter.
 
 This report covers a one-term project on that decision as an image classification task: given a video frame that shows one
-airborne object, predict \emph{drone} or \emph{bird}. Each week added one learning method. This paper compares all of them on
-one fixed protocol. It makes four contributions:
+airborne object, predict \emph{drone} or \emph{bird}. Each method comes from one weekly assignment, labelled U2--U10 in the
+tables (U3 and U8 were not submitted); an interim progress report fixed the evaluation protocol. This paper compares all
+of them on that protocol. It makes four contributions:
 \begin{itemize}
 \item a leakage-free protocol for a frame-level dataset built from videos: pseudo-videos found by perceptual hashing,
   group-stratified folds, and bootstrap intervals over videos instead of frames;
 \item a comparison of seven classical classifiers on frozen ResNet18 embeddings and an end-to-end fine-tuned ResNet18, all
   on the same held-out fold, with dev-set cross-validation (CV), ten-seed and five-fold rotation checks;
 \item evidence that the deep model's single best number (0.996) is not robust, a diagnosis of why (threshold shift per
-  video, not poor ranking), and a stabilised variant that was planned before the experiment;
+  video, not poor ranking), and a stabilised variant based on the fallback named in the progress report;
 \item an error analysis by video, object size and class activation map (CAM), and an account of what did not work.
 \end{itemize}
 
 \section{Related Work}
 \textbf{Drone vs.\ bird.} The Drone-vs-Bird Detection Challenge, held with IEEE AVSS since 2017, made the problem a
 benchmark. It provides long videos in which small drones must be detected and told apart from birds
-\cite{coluccia2017dvb,coluccia2021sensors}. The best entries use deep detectors with temporal cues; tiny, distant objects and
-bird-like shapes remain the main sources of errors \cite{coluccia2021sensors}. Taha and Shoufan survey radar, acoustic, RF and
-vision-based drone detection and note that public visual datasets are small and video-correlated
+\cite{coluccia2017dvb,coluccia2021sensors}. Most entries use deep object detectors, and small, distant drones remain the hardest cases
+\cite{coluccia2021sensors}. Taha and Shoufan survey radar, acoustic, RF and vision-based drone detection
 \cite{taha2019droneml}. Our task is simpler: classification of one object per frame, without localisation. It isolates the
 appearance question and allows classical models to be compared directly with a CNN.
 
@@ -75,7 +79,7 @@ learn task-specific ones \cite{yosinski2014transfer}, and better ImageNet models
 \cite{kornblith2019transfer}. We use both modes and add a partial fine-tuning variant that trains only the last stage.
 
 \textbf{Leakage and grouped validation.} If near-identical samples fall on both sides of a split, test scores are inflated
-\cite{kaufman2012leakage}. This is one of the most common reproducibility failures in applied ML
+\cite{kaufman2012leakage}. Leakage is a widespread cause of reproducibility failures in ML-based science
 \cite{kapoor2023leakage}. For data with a group structure, blocked or grouped cross-validation is recommended
 \cite{roberts2017cv}. Frames of the same video are such a group. Models may also pick up shortcut features, such as
 backgrounds or augmentation artefacts, that happen to correlate with the label \cite{geirhos2020shortcut}.
@@ -120,7 +124,7 @@ the test drones. Discarded: 18,323 augmented training-folder images.}
 \centering
 \includegraphics[width=\columnwidth]{fig_samples.pdf}
 \caption{One frame from each of eight pseudo-videos (top: drones, bottom: birds), with the annotated box (yellow). The
-right-hand bird boxes are offset from the bird, an annotation error that we return to in Section~\ref{sec:error}.}
+box of the rightmost bird misses the bird, an annotation error that we return to in Section~\ref{sec:error}.}
 \label{fig:samples}
 \end{figure}
 
@@ -129,22 +133,31 @@ The frames carry no video id, but consecutive frames of one clip are nearly iden
 (pHash \cite{zauner2010phash}) per frame and link frames of the same class whose hashes differ in at most 12 bits. The
 connected components give 89 pseudo-videos. A five-fold \texttt{StratifiedGroupKFold} (shuffled, random state 470) over these
 groups gives folds of 525--526 frames. Fold~0 is the held-out test set and is scored once per method. Folds 1--4 form the
-development set. Every script asserts that no pseudo-video appears in two folds.
+development set. Every script that trains a model asserts that no pseudo-video appears in two folds.
 
-The split matters. Under a random frame-level split, the U2 check reached a perfect 1.000. Under the dataset's own
+The split matters. Under a random frame-level split, the U2 kNN reaches a perfect macro F1 and AUC of 1.000. Under the dataset's own
 valid/test split, 97.6\,\% of the test frames have a near-copy (cosine similarity $>0.95$) in the validation folder.
 Fig.~\ref{fig:split} shows how the weekly results moved once the group split was used.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_split.pdf}
+\caption{The same methods under the dataset's own split (weekly U4/U5 results) and under the group split. The own split
+mixes leakage, which flattered kNN, with a domain shift from the augmented training folder, which hurt the tree.}
+\label{fig:split}
+\end{figure}
 
 \section{Methods}
 \subsection{Representation}
 For the classical methods every frame is resized to $224\times224$ and passed through an ImageNet ResNet18
-\cite{he2016resnet,deng2009imagenet} without its head. This gives a 512-d global-average-pooled embedding. Scaling and PCA
+\cite{he2016resnet,deng2009imagenet} without its head. This gives a 512-d global-average-pooled (GAP) embedding. Scaling and PCA
 are fitted inside each pipeline on training folds only.
 
 \subsection{Classical classifiers}
 Table~\ref{tab:hyper} lists the seven classical methods and how each setting was chosen. All except the MLP are
 scikit-learn models \cite{pedregosa2011sklearn}; they include the random forest \cite{breiman2001rf}, histogram gradient
-boosting in the LightGBM style \cite{ke2017lightgbm} and the SVM \cite{cortes1995svm}. The MLP is written in PyTorch
+boosting in the LightGBM style \cite{ke2017lightgbm} and the support vector machine (SVM) with a radial basis function (RBF)
+kernel \cite{cortes1995svm}; LR abbreviates logistic regression. The MLP is written in PyTorch
 \cite{paszke2019pytorch}. No setting was chosen on fold~0. The linear model was not submitted as a weekly assignment (U3),
 so it was added for the progress report with the same protocol.
 
@@ -160,11 +173,11 @@ Method & Wk & Setting (selection) \\
 \midrule
 kNN & U2 & standardise, PCA 32, $k=9$ (dev CV) \\
 Logistic regr. & U3* & standardise, $C=0.01$, no class weights (dev CV over $C\in\{10^{-3}..10\}\times$ weights) \\
-Decision tree & U4 & depth 6, balanced (re-checked by dev CV: all depths $\geq5$ tie) \\
+Decision tree & U4 & depth 6, balanced (re-checked by dev CV: all depths $\geq5$ tie; depth 5 would give 0.826 on test) \\
 Random forest & U5 & 300 trees, balanced, seed 470 (fixed, untuned) \\
 Grad.\ boosting & U5 & HistGradientBoosting defaults (fixed, untuned) \\
 SVM & U6 & RBF, $C=2$, $\gamma=1/512$ (``scale''), balanced (dev CV over linear/RBF, $C$, $\gamma$) \\
-MLP & U7 & 512--128--64--1, ReLU, dropout 0.2, Adam $10^{-3}$, batch 64, weighted BCE, early stopping (patience 4) and threshold 0.61 on fold 1 \\
+MLP & U7 & 512--128--64--1, ReLU, dropout 0.2, Adam $10^{-3}$, batch 64, weighted binary cross-entropy, early stopping (patience 4) and threshold 0.61 on fold 1 \\
 \midrule
 Fine-tuned ResNet18 & U9 & all 11.2\,M parameters; new $512\times2$ head; AdamW \cite{loshchilov2019adamw} lr $10^{-4}$, wd 0.01, batch 32, 2 epochs, horizontal flip; train folds 2--4, setting chosen on fold 1 \\
 \quad layer4 variant & new & conv1--layer3 and their BatchNorm statistics frozen; layer4 + head (8.4\,M) trained 5 epochs, lr $10^{-4}$; flip, rotation $\pm10^\circ$, brightness/contrast $\pm20$\,\%, blur ($p=0.3$) \\
@@ -177,9 +190,11 @@ Fine-tuned ResNet18 & U9 & all 11.2\,M parameters; new $512\times2$ head; AdamW 
 The deep model fine-tunes the same ImageNet ResNet18 end to end on the $224\times224$ frames (Table~\ref{tab:hyper}). Since
 the backbone is the same network that produces the frozen embedding, any gain comes from adapting the features, not from a
 larger model. The U9 setting was chosen on fold~1 among learning rates $10^{-4}$ and $10^{-3}$, 2 and 5 epochs, and the full
-or a 300-frame training set. The progress report then specified two follow-ups, which were run here with settings fixed in
-advance: (i) a \emph{layer4 variant} for when the data prove too small for full fine-tuning, and (ii) an \emph{oracle crop}
-that tests whether a whole frame squeezed to $224\times224$ hides the object. Variant (ii) uses the annotated box at test
+or a 300-frame training set. The progress report named two follow-ups: (i) a \emph{layer4 variant} (freeze the early blocks, train \texttt{layer4}
+and the head, with flip, rotation, colour and blur augmentation) for when the data prove too small for full fine-tuning,
+and (ii) an \emph{oracle crop} that tests whether a whole frame squeezed to $224\times224$ hides the object. Their details
+(Table~\ref{tab:hyper}) were fixed after the full-fine-tuning rotation had shown the problem, and were not tuned on any
+test fold. Variant (ii) uses the annotated box at test
 time, so it is an upper bound, not a deployable model. We also average the class probabilities of three seeds (\emph{3-seed
 ensemble}).
 
@@ -204,17 +219,19 @@ upsampled maximum lies within 8\,px of the annotated box.
 
 \section{Results}
 \subsection{Comparison on the held-out fold}
-Table~\ref{tab:main} and Fig.~\ref{fig:comparison} give the comparison. The methods fall into two groups. Models that use
-all 512 dimensions with a smooth boundary (logistic regression, SVM, random forest, MLP, fine-tuned CNN) reach 0.966--0.996.
-Models built on a few axis-aligned splits or on local neighbours (decision tree, gradient boosting, kNN) reach only
-0.75--0.85, even though their development CV was 0.86--0.97. Within the top group the ranking cannot be trusted. The paired
+Table~\ref{tab:main} and Fig.~\ref{fig:comparison} give the comparison. The methods fall into two groups. Logistic regression, the SVM, the MLP, the random forest and the fine-tuned CNN reach 0.966--0.996. A single tree,
+boosting and kNN reach only 0.75--0.85, even though their development CV was 0.86--0.97. Within the top group the ranking cannot be trusted. The paired
 video bootstrap for fine-tuned CNN minus SVM is $[-0.045, +0.063]$, minus MLP $[-0.009, +0.035]$, minus random forest
-$[-0.025, +0.037]$ and minus logistic regression $[-0.009, +0.220]$. All four intervals contain zero.
+$[-0.025, +0.037]$ and minus logistic regression $[-0.009, +0.220]$. All four intervals contain zero, as do those against
+gradient boosting $[-0.009, +0.440]$ and kNN $[0.000, +0.519]$; only the decision tree is separated $[+0.031, +0.403]$. With 19 test
+videos the two bands are descriptive, not statistically established. Note also that the MLP and the CNNs train on folds 2--4
+(1,577 frames) and use fold~1 for early stopping or selection, while the other methods train on all 2,103 development frames.
 
 \begin{table*}[t]
 \caption{All methods on the same split. Test = held-out fold 0 (526 frames, 19 videos). Dev CV = mean $\pm$ sd over the 4 development
 folds. CI = 95\,\% bootstrap over test videos. Miss/FA = missed drones / false alarms. TPR@1\% = drone recall at a 1\,\% false-alarm rate.
-Rotation = mean $\pm$ sd of macro F1 with each fold as test (CNNs: 5 folds $\times$ 3 seeds).}
+Rotation = mean $\pm$ sd of macro F1 with each fold as test (CNNs: 5 folds $\times$ 3 seeds). CNN rows show the validation fold-1 score in place of dev CV.
+Bold = best of the eight compared methods in the dev CV, test F1, seed and rotation columns; sd = population standard deviation. The eight upper rows contain the all-methods table of U10.}
 \label{tab:main}
 \centering
 \scriptsize
@@ -224,12 +241,12 @@ Rotation = mean $\pm$ sd of macro F1 with each fold as test (CNNs: 5 folds $\tim
 Method & Wk & Dev CV F1 & Test F1 & 95\,\% CI & Acc. & AUC & Miss / FA & TPR@1\% & Seeds (10), fold 0 & Rotation \\
 \midrule
 kNN ($k=9$) & U2 & $0.962\pm0.045$ & 0.754 & 0.47--0.98 & 0.759 & 0.831 & 77 / 50 & 0.000 & -- & $0.923\pm0.087$ \\
-Logistic regression & U3* & $0.994\pm0.004$ & 0.966 & 0.75--1.00 & 0.968 & 0.998 & 1 / 16 & 0.958 & -- & \best{0.988}$\pm$\best{0.012} \\
+Logistic regression & U3* & $0.994\pm0.004$ & 0.966 & 0.75--1.00 & 0.968 & 0.998 & 1 / 16 & 0.958 & -- & \bestm{0.988\pm0.012} \\
 Decision tree & U4 & $0.860\pm0.087$ & 0.848 & 0.56--0.96 & 0.856 & 0.843 & 28 / 48 & 0.000 & -- & $0.807\pm0.105$ \\
 Random forest & U5 & $0.984\pm0.012$ & 0.988 & 0.95--1.00 & 0.989 & 0.998 & 5 / 1 & 0.987 & $0.950\pm0.028$ & $0.982\pm0.015$ \\
 Gradient boosting & U5 & $0.970\pm0.026$ & 0.777 & 0.54--1.00 & 0.781 & 0.912 & 71 / 44 & 0.585 & -- & $0.869\pm0.069$ \\
-SVM (RBF) & U6 & \best{0.997}$\pm$\best{0.003} & 0.982 & 0.93--1.00 & 0.983 & 0.999 & 9 / 0 & 0.981 & -- & $0.986\pm0.021$ \\
-MLP & U7 & $0.995\pm0.006$ & 0.990 & 0.93--1.00 & 0.990 & 1.000 & 2 / 3 & 0.994 & $0.982\pm0.014$ & $0.955\pm0.059$ \\
+SVM (RBF) & U6 & \bestm{0.997\pm0.003} & 0.982 & 0.93--1.00 & 0.983 & 0.999 & 9 / 0 & 0.981 & -- & $0.986\pm0.021$ \\
+MLP & U7 & $0.995\pm0.006$ & 0.990 & 0.93--1.00 & 0.990 & 1.000 & 2 / 3 & 0.994 & \bestm{0.990\pm0.004} & $0.955\pm0.059$ \\
 Fine-tuned ResNet18 & U9 & fold 1: 1.000 & \best{0.996} & 0.95--1.00 & 0.996 & 1.000 & 0 / 2 & 1.000 & $0.924\pm0.062$ & $0.835\pm0.131$ \\
 \midrule
 \multicolumn{11}{@{}l}{\emph{Variants and references (not part of the eight-method comparison)}} \\
@@ -242,7 +259,8 @@ Fine-tuned ResNet18 & U9 & fold 1: 1.000 & \best{0.996} & 0.95--1.00 & 0.996 & 1
 \end{tabular}
 \\[2pt]
 \parbox{\textwidth}{\scriptsize *U3 was not submitted; the row was run for the progress report with the same protocol. The MLP row uses the U7 environment (CPU, torch 2.15); on the GPU the same code
-gives 0.994. The random forest's 0.988 (seed 470) equals the best of ten other seeds; with scikit-learn 1.9.1 the same seed gives 0.914. The kNN with U2's out-of-fold threshold 0.56 gives 0.727. Ensemble rotation = 5 folds, one value each.}
+gives 0.994. The random forest's 0.988 (seed 470) equals the best of ten other seeds; with scikit-learn 1.9.1 the same seed gives 0.914. The kNN with U2's out-of-fold threshold 0.56 gives 0.727. Ensemble rotation = 5 folds, one value each. TPR@1\% is read off the test ROC (an
+oracle operating point); for kNN and the tree it is 0.000 because their scores take only a few tied values.}
 \end{table*}
 
 \begin{figure}[t]
@@ -261,10 +279,10 @@ because fold~1 scores 1.000 for all ten of them. Over the rotation the CNN avera
 worst fold (fold 4, mean 0.670) is far below the frozen-feature SVM on the same fold (0.946). The seed-470 run that produced
 the U9 result is one of the luckiest: only two of the ten other seeds score as high (1.000 and 0.996), and fold~0 is the model's best fold.
 
-The layer4 variant, specified in the progress report before these runs, reaches $0.978\pm0.040$ over the same 15 runs, with
+The layer4 variant (the fallback named in the progress report) reaches $0.978\pm0.040$ over the same 15 runs, with
 a worst-fold mean of 0.946. That is level with the frozen-feature SVM ($0.986\pm0.021$) and logistic regression
 ($0.988\pm0.012$), but not better. Averaging three seeds of the full model helps on four folds but not on fold 3, where all
-three seeds miss the same 144 drones (ensemble $0.918\pm0.099$). The oracle crop is stable on folds 0--3 (0.97--1.00) but
+three seeds miss most or all of the same drone video (113--144 frames; ensemble $0.918\pm0.099$). The oracle crop is stable on folds 0--3 (0.97--1.00) but
 drops on fold 4 (0.83). Cropping removes most of the background, but it does not fix the problem on its own.
 
 \begin{figure}[t]
@@ -272,20 +290,22 @@ drops on fold 4 (0.83). Cropping removes most of the background, but it does not
 \includegraphics[width=\columnwidth]{fig_rotation.pdf}
 \caption{Rotation check: each fold as test set. Top: macro F1. Bottom: ROC-AUC. Dots are seeds, lines are means. Full
 fine-tuning (orange) collapses on folds 3--4 in F1 while its AUC stays near 1, i.e.\ the threshold, not the ranking, fails. The
-frozen-feature SVM (blue) and the layer4 variant (green) stay above 0.94 on every fold.}
+means of the frozen-feature SVM (blue) and the layer4 variant (green) stay above 0.94 on every fold, though single layer4 runs
+drop to 0.88. Dashed grey: oracle crop.}
 \label{fig:rotation}
 \end{figure}
 
 \subsection{Cost}
 On an RTX 4060 Laptop GPU, one full fine-tuning run (training on 1,577 frames, scoring 1,052) takes 10.4\,s and trains
-11.2\,M parameters. The layer4 variant takes 38.5\,s, most of it CPU-side augmentation. The SVM fits in 0.14\,s on cached
-embeddings, which take about 4\,s to extract for all frames.
+11.2\,M parameters. The layer4 variant takes 38.5\,s: it trains 5 epochs instead of 2, with its augmentation done on the CPU. The SVM fits in 0.14\,s on cached
+embeddings, which take about 30\,s to compute for all frames, image loading included.
 
 \subsection{Unsupervised check (U10)}
 Clustering the L2-normalised embeddings without labels (Table~\ref{tab:unsup}) shows the same structure. With $k=2$, Ward
 linkage agrees with drone/bird at ARI 0.73. The silhouette, however, keeps rising up to the largest $k$ tried (15), and that
 clustering matches the 89 pseudo-videos (ARI 0.72) much better than the classes (ARI 0.13). The tightest structure in the
-embedding is \emph{video}, not class. Raw $32\times32$ pixels carry no class signal at all (ARI $-0.004$).
+embedding is \emph{video}, not class. Raw $32\times32$ pixels do not cluster by class at all (ARI $-0.004$). Adjusted Rand index (ARI) and normalised mutual
+information (NMI) are 1 for perfect agreement and about 0 for chance.
 
 \begin{table}[t]
 \caption{Clustering of all 2,629 frames (labels used only to judge)}
@@ -309,7 +329,7 @@ Raw pixels, $k$-means $k=2$ & $-0.004$ & 0.003 & -- & -- \\
 \section{Error Analysis}
 \label{sec:error}
 \textbf{Errors cluster by video.} Fig.~\ref{fig:videos} breaks the fold-0 errors down by test video. Every method's errors
-fall into a few videos: the two worst videos hold 80--100\,\% of the errors of the top-group methods. The weak methods fail
+fall into a few videos: the two worst videos hold 80--100\,\% of the errors of the top-group methods. kNN and boosting fail
 mainly on the same three videos: the 234-frame and 58-frame drone videos and the 61-frame bird video. This is why their CIs are so
 wide, and why the development CV (0.97 for boosting) said little about fold~0 (0.78).
 
@@ -321,25 +341,27 @@ frame counts, drone videos on the left.}
 \label{fig:videos}
 \end{figure}
 
-\textbf{Threshold, not ranking.} The large deep-model failures are a calibration problem. In 11 of the 15 full fine-tuning
-runs the test AUC is at least 0.99, including runs with macro F1 of only 0.65--0.79. In the three fold-3 runs, 113--144 drones are
-missed, all of them from a single video, at AUC 0.998--1.000. After two epochs the training loss is only 0.001--0.009. The network
-becomes overconfident, and the logit offset of an unseen video can push all its frames across the 0.5 boundary at once. The
+\textbf{Threshold, not ranking.} Most of the large deep-model failures look like a threshold problem rather than a ranking
+problem. In 11 of the 15 full fine-tuning runs the test AUC is at least 0.99, including runs with macro F1 of only 0.65--0.79. In the three fold-3 runs, 113--144 drones are
+missed, all of them from a single video, at AUC 0.998--1.000. The other four failed runs (AUC 0.92--0.98) also lose ranking quality. After two epochs the training loss is
+below 0.01; we hypothesise that the network becomes overconfident, so that a shift of an unseen video's scores moves all its
+frames across the 0.5 boundary at once. We did not measure this directly. The
 same holds for the SVM on fold 0: all 9 misses lie in two drone videos, with margins between $-0.08$ and $-0.01$ (Fig.~\ref{fig:errors}c,d).
 The ranking is almost perfect (AUC 0.999), and at a 1\,\% false-alarm rate the SVM still detects 98.1\,\% of the drones.
-Freezing the early layers and their BatchNorm statistics limits how far the features can move toward the training videos.
-This is our explanation of why the layer4 variant is stable (AUC $\geq 0.99$ in 14 of 15 runs).
+The layer4 variant is stable (AUC $\geq 0.99$ in 14 of 15 runs). A plausible reason is that freezing the early layers and their
+BatchNorm statistics limits how far the features can move toward the training videos, but that variant also trains longer
+and with more augmentation, so the cause is not isolated.
 
-\textbf{Object size does not explain the errors.} The progress report expected small drones to be lost when a $640\times640$
+\textbf{Object size does not explain the top-group errors.} The progress report expected small drones to be lost when a $640\times640$
 frame is squeezed to $224\times224$. We split the test frames into terciles of box area ($<6.2$\,\%, 6.2--12.2\,\%,
-$>12.2$\,\% of the frame). No top-group method's error rate depends on size: the SVM has 1.2, 1.7 and 1.7\,\% and the MLP 1.2, 1.1
-and 0\,\%. The smallest test drone (2.9\,\% of the frame) is classified correctly by every method except gradient boosting (Fig.~\ref{fig:errors}f).
+$>12.2$\,\% of the frame). No top-group method shows a consistent size trend: the SVM has 1.2, 1.7 and 1.7\,\% and the MLP 1.2, 1.1
+and 0\,\%. Only gradient boosting errs less on larger objects (27.6, 23.2, 14.8\,\%). The smallest test drone (2.9\,\% of the frame) is classified correctly by every method except gradient boosting (Fig.~\ref{fig:errors}f).
 
 \textbf{Where the network looks.} The pointing game on the 523 test frames with a box shows the clearest effect of
 fine-tuning. The CAM maximum of the fine-tuned network falls on the object in 81.3\,\% of frames (drones 87.2\,\%, birds
 72.5\,\%). For the frozen backbone with a linear head it does so in only 40.2\,\% (drones 17.3\,\%, birds 73.9\,\%). Chance is
-19.9\,\%, the mean share of the frame covered by the padded box. The frozen embedding thus finds drones mainly through
-context such as sky and horizon. Fine-tuning moves the evidence onto the object (Fig.~\ref{fig:errors}), but this alone does
+19.9\,\%, the mean share of the frame covered by the padded box. This suggests that the frozen embedding recognises drones mainly through
+context such as sky and horizon. Fine-tuning moves the evidence onto the object (Fig.~\ref{fig:errors}c,d,f), but this alone does
 not make the model transfer better to new videos.
 
 \begin{figure*}[t]
@@ -349,46 +371,39 @@ not make the model transfer better to new videos.
 CAM of the fine-tuned network (both toward the true class). FT p = fine-tuned drone probability, SVM m = SVM margin. (a) A
 kingfisher in dense branches, a borderline call (p = 0.58). (b) A feeder frame with no bird in view and no annotation: a label
 problem, not a model error. (c, d) Two frames of one drone video that the SVM misses by a small margin; the fine-tuned CAM covers the drone. (e) A
-false alarm of the frozen LR: the frozen CAM sits on the cloud, and the annotated box lies below the bird. (f) The smallest
-test drone (3\,\% of the frame), correctly classified.}
+false alarm of the frozen LR; the annotated box lies below the bird, and here the fine-tuned map sits on the clouds while the network is
+undecided (p = 0.47). (f) The smallest test drone (2.9\,\% of the frame), classified correctly by the fine-tuned network and the SVM.}
 \label{fig:errors}
 \end{figure*}
 
 \textbf{Label and annotation problems.} Both fold-0 errors of the U9 model are birds
-(Fig.~\ref{fig:errors}a,b). One is a feeder frame with no bird in view and no annotation (6 such frames exist), so it cannot be
-labelled from the image. Several bird boxes are also visibly offset from the bird (Fig.~\ref{fig:samples}, Fig.~\ref{fig:errors}e).
-They probably come from a neighbouring frame of the same video. These offsets lower the pointing-game score for birds and
-may be what limits the oracle crop on fold 4.
+(Fig.~\ref{fig:errors}a,b). One is a feeder frame with no bird in view and no annotation, so it cannot be labelled from the image. Six frames have
+no annotation, but this is the only one without a visible object. Several bird boxes are also visibly offset from the bird (Fig.~\ref{fig:samples}, Fig.~\ref{fig:errors}e).
+They probably come from a neighbouring frame of the same video. These offsets lower the pointing-game score for birds, so
+the bird figures above are a lower bound.
 
 \textbf{What did not work.} The record from the whole term (Fig.~\ref{fig:split}):
 (1) the dataset's own split inflated kNN to 0.998 through near-copies; (2) a single validation fold could not choose
-anything (28 of 77 kNN settings scored AUC 1.000); (3) raw pixels scored a below-chance AUC (0.21), because the classifier matched
+anything (28 of 77 kNN settings scored AUC 1.000); (3) raw pixels scored a below-chance AUC (0.21), most likely because the classifier matched
 backgrounds; (4) RBF $\gamma$ values that worked on lower-dimensional data (0.1, 0.01) made every frame similar only to
-itself, and the SVM predicted ``drone'' for all frames; (5) learning rates of $10^{-2}$ (MLP) and $10^{-3}$ (CNN) collapsed
+itself (at $\gamma=0.1$ the SVM predicted ``drone'' for every frame); (5) learning rates of $10^{-2}$ (MLP) and $10^{-3}$ (CNN) collapsed
 (0.774 and 0.811); (6) tuned thresholds did not transfer across videos (kNN 0.727 vs.\ 0.754 with the default rule);
-(7) single-seed scores were unreliable for every stochastic model; and (8) gradient boosting's CV--test gap (0.970 vs.\ 0.777) was flagged but not fixed, because fixing it would mean tuning on the test fold.
+(7) single-seed scores were unreliable for the random forest and the fine-tuned CNN; and (8) gradient boosting's CV--test gap (0.970 vs.\ 0.777) was flagged but not fixed, because fixing it would mean tuning on the test fold.
 
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{fig_split.pdf}
-\caption{The same methods under the dataset's own split (weekly U4/U5 results) and under the group split. The own split
-mixes leakage, which flattered kNN, with a domain shift from the augmented training folder, which hurt the tree.}
-\label{fig:split}
-\end{figure}
 
 \section{Discussion, Limitations and Future Work}
-\textbf{Which model to use.} With pretrained ResNet18 features, a 0.1-second SVM or logistic regression is as accurate and
+\textbf{Which model to use.} With pretrained ResNet18 features, a sub-second SVM or logistic regression is as accurate and
 far more stable than end-to-end fine-tuning on the 2,103 development frames from 70 videos. Fine-tuning made the network look
-at the object, but full fine-tuning paid for this with overfitting to video-specific appearance. The layer4 variant keeps the
-benefit without the instability and ties the frozen-feature models. Seen as a counter-UAV component, the SVM never raised a
+at the object, but full fine-tuning paid for this with overfitting to video-specific appearance. The layer4 variant avoids the
+instability and ties the frozen-feature models. Seen as a counter-UAV component, the SVM never raised a
 false alarm on fold~0 but missed 9 drones. Logistic regression missed 1 drone but raised 16 false alarms. The operating
 point should therefore be set for the cost of each error type, not left at 0.5.
 
 \textbf{Limitations.} (i) Only 89 pseudo-videos exist, and fold~0 has 6 drone videos, one of them holding 75\,\% of the test
 drones. Every interval in this paper is therefore wide, and the top methods cannot be separated statistically.
 (ii) Pseudo-videos are approximations: a clip with a hard cut may be split in two, and two similar clips may be merged.
-(iii) Each image shows one object that has already been found. A real system must also detect and localise it, and the
-oracle crop shows that localisation helps only if the box is accurate. (iv) The rotation check reuses folds on which the
+(iii) Each image shows one object that has already been found. A real system must also detect and localise it, and even the
+oracle crop, which assumes a perfect box, fails on one fold. (iv) The rotation check reuses folds on which the
 classical hyperparameters were tuned. (v) Results depend on the software environment: the same seed gives different MLP and
 random-forest scores under other library versions, so we pin and report them.
 
@@ -409,6 +424,9 @@ adopted, because that would be selection on the test set; and the U10 summary th
 overturned by the seed and rotation checks in this report. \textbf{Sanity checks}: the below-chance pixel AUC was traced to
 backgrounds, not to a label bug, because the same labels give AUC 0.9999 with embeddings; the deep runs were checked to
 have trained on the GPU (falling training loss, CUDA device); and the stabilised variant's settings were fixed before it was run.
+\textbf{Review}: an independent AI-assisted review of this report checked the reported numbers against the result files. It found
+that the MLP seed study (inherited from the progress report) varied only the data order, not the initialisation. The study
+was fixed and rerun, and the MLP's seed spread fell from $\pm0.014$ to $\pm0.004$.
 % TODO (author): edit this section so that it describes exactly what you checked.
 
 \section{Conclusion}
@@ -421,14 +439,16 @@ over seeds and folds instead of a single test fold.
 
 \section*{Reproducibility}
 % TODO (author): replace REPO-URL with the repository link once it is online.
-Code, results and the \LaTeX{} source are in the project repository: \url{REPO-URL}. From the raw images, eight scripts
-produce every number, table and figure. \texttt{make\_cache.py} computes the pHash values and ResNet18 embeddings (it
-reproduces the weekly cache bit for bit). It is followed by \texttt{compare.py}, \texttt{seeds.py}, \texttt{tree\_cv.py},
-\texttt{deep.py}, \texttt{deep\_variants.py}, \texttt{unsupervised.py} and \texttt{analysis.py}, all run in that order by
-\texttt{reproduce.bat}. The random state is 470 throughout. Environments (pinned in the repository): Python 3.12.9,
-scikit-learn 1.8.0, PyTorch 2.6.0+cu124, torchvision 0.21.0 (classical rows, CNNs); Python 3.11.6, scikit-learn 1.9.1,
-PyTorch 2.15 CPU (MLP row). Every script rebuilds the pHash split and asserts the 89-video, 526-frame test fold. Run time
-is about 35 minutes on one RTX 4060 Laptop GPU.
+Code, results and the \LaTeX{} source are in the project repository: \url{REPO-URL}. Starting from the raw images, eight
+scripts produce all results of Sections~V and VI and every table and figure except the weekly own-split values in
+Fig.~\ref{fig:split}. The weekly diagnostics quoted in Sections~III and VI (random-split score, near-copy share, cutout share,
+folder AUC, single-fold kNN, MLP at lr $10^{-2}$) come from the assignment notebooks and the progress report.
+\texttt{make\_cache.py} computes the pHash values and ResNet18 embeddings and reproduces the weekly cache bit for bit. It is
+followed by \texttt{compare.py}, \texttt{seeds.py}, \texttt{tree\_cv.py}, \texttt{deep.py}, \texttt{deep\_variants.py},
+\texttt{unsupervised.py} and \texttt{analysis.py}, run in this order by \texttt{reproduce.bat}. The random state is 470
+throughout. Environments (pinned in the repository): Python 3.12.9, scikit-learn 1.8.0, PyTorch 2.6.0+cu124, torchvision
+0.21.0 (classical rows, CNNs); Python 3.11.6, scikit-learn 1.9.1, PyTorch 2.15 CPU (MLP row). The training scripts rebuild
+the pHash split and assert that no pseudo-video crosses folds. Run time is about 35 minutes on one RTX 4060 Laptop GPU.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
